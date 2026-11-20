@@ -51,6 +51,7 @@ export default function LeadForm() {
         <span className="text-sm font-medium text-navy-900">รายละเอียดที่ต้องการสอบถาม</span>
         <textarea
           rows={4}
+          placeholder="เช่น ค่าไฟเฉลี่ย 4,500 บาท/เดือน บ้าน 2 ชั้น หลังคาเมทัลชีท อยู่ อ.บางพลี"
           value={detail}
           onChange={(event) => setDetail(event.target.value)}
           className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-amber-500 focus:outline-none"

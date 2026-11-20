@@ -1,6 +1,10 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import { BUSINESS } from "@/lib/constants";
+import MediaFrame from "@/components/ui/MediaFrame";
+import HeroIllustration from "./HeroIllustration";
+import { BUSINESS, COMPANY_STATS } from "@/lib/constants";
+import { MEDIA_IDS } from "@/lib/media-ids";
+import { resolveMediaSrc } from "@/lib/media";
 
 export default function Hero() {
   return (
@@ -17,10 +21,11 @@ export default function Hero() {
             รับติดตั้ง + จำหน่ายอุปกรณ์โซล่าเซลล์
           </p>
           <h1 className="mt-4 text-4xl font-heading font-bold leading-tight sm:text-5xl">
-            ลดค่าไฟสูงสุด 70% ด้วยระบบโซล่าเซลล์ครบวงจร
+            ลดค่าไฟบ้านได้ 40–60% ด้วยโซล่าเซลล์ที่ออกแบบจากบิลจริง
           </h1>
           <p className="mt-6 max-w-lg text-slate-300">
-            {BUSINESS.tagline} ทีมช่างมาตรฐาน ดำเนินการขออนุญาตการไฟฟ้าให้ฟรี พร้อมรับประกันงานติดตั้งนาน 25 ปี
+            {BUSINESS.tagline} วิศวกรไฟฟ้าออกแบบและควบคุมงาน ยื่นเอกสาร กกพ. และการไฟฟ้าให้ครบ
+            แพ็กเกจบ้านเริ่มต้น 98,000 บาท
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Button href="/contact" variant="primary">ประเมินราคาฟรี</Button>
@@ -28,33 +33,24 @@ export default function Hero() {
               ดูผลงานติดตั้ง
             </Button>
           </div>
+          <dl className="mt-10 grid max-w-md grid-cols-3 gap-4">
+            {COMPANY_STATS.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-xs text-slate-400">{stat.label}</dt>
+                <dd className="mt-1 font-heading text-2xl font-bold text-amber-500">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10">
-          <svg viewBox="0 0 400 300" className="h-full w-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบหลังคาติดตั้งแผงโซล่าเซลล์">
-            <rect width="400" height="300" fill="#0b2545" />
-            <polygon points="0,220 200,110 400,220 400,300 0,300" fill="#123a66" />
-            {Array.from({ length: 4 }).map((_, row) =>
-              Array.from({ length: 5 }).map((_, col) => (
-                <rect
-                  key={`${row}-${col}`}
-                  x={70 + col * 55}
-                  y={140 + row * 22}
-                  width={48}
-                  height={18}
-                  fill="#1b4d80"
-                  stroke="#f2a71b"
-                  strokeWidth="1"
-                  opacity={0.9}
-                />
-              ))
-            )}
-            <circle cx="330" cy="70" r="34" fill="#f2a71b" />
-          </svg>
-          <span className="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-xs text-white">
-            ภาพประกอบตัวอย่าง (แก้เป็นภาพผลงานจริงทีหลัง)
-          </span>
-        </div>
+        <MediaFrame
+          src={resolveMediaSrc(MEDIA_IDS.hero)}
+          alt="หลังคาบ้านติดตั้งแผงโซล่าเซลล์"
+          className="aspect-[4/3] w-full rounded-2xl border border-white/10"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
+          fallback={<HeroIllustration />}
+        />
       </Container>
     </section>
   );

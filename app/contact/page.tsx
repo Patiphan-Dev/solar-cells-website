@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import LeadForm from "@/components/contact/LeadForm";
-import { BUSINESS } from "@/lib/constants";
+import { BUSINESS, BUSINESS_HOURS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "ติดต่อเรา",
@@ -29,6 +29,11 @@ export default function ContactPage() {
               <p className="text-sm font-medium text-navy-900">ที่อยู่</p>
               <p className="mt-1 text-sm text-slate-600">{BUSINESS.address}</p>
             </div>
+            <InfoList
+              title="เวลาทำการ"
+              rows={BUSINESS_HOURS.map((item) => `${item.label}: ${item.value}`)}
+            />
+            <InfoList title="พื้นที่ให้บริการ" rows={[BUSINESS.serviceAreas.join(" · "), BUSINESS.serviceAreaNote]} />
           </div>
 
           <LeadForm />
@@ -60,6 +65,19 @@ function ContactCard({
       <Button href={href} external={external} variant="secondary" className="!px-4 !py-2 text-xs">
         {cta}
       </Button>
+    </div>
+  );
+}
+
+function InfoList({ title, rows }: { title: string; rows: string[] }) {
+  return (
+    <div className="rounded-lg border border-slate-200 p-5">
+      <p className="text-sm font-medium text-navy-900">{title}</p>
+      <ul className="mt-1 space-y-1 text-sm text-slate-600">
+        {rows.map((row) => (
+          <li key={row}>{row}</li>
+        ))}
+      </ul>
     </div>
   );
 }

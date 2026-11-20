@@ -5,7 +5,7 @@ import { PORTFOLIO_PROJECTS } from "@/lib/content/portfolio";
 
 export const metadata: Metadata = {
   title: "ผลงานติดตั้งโซล่าเซลล์ | Case Study",
-  description: "ตัวอย่างผลงานติดตั้งโซล่าเซลล์บ้านพักอาศัย โรงงาน ออฟฟิศ และฟาร์มเกษตร",
+  description: "รวมผลงานติดตั้งโซล่าเซลล์บ้านพักอาศัย โรงงาน ออฟฟิศ และฟาร์มเกษตร ในกรุงเทพฯ ปริมณฑล และภาคตะวันออก",
 };
 
 export default function PortfolioPage() {

@@ -4,7 +4,11 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import PackageCard from "@/components/services/PackageCard";
 import ProcessSteps from "@/components/services/ProcessSteps";
 import ROICalculator from "@/components/services/ROICalculator";
-import { SERVICE_PACKAGES } from "@/lib/content/packages";
+import FaqList from "@/components/services/FaqList";
+import { SERVICE_PACKAGES, PACKAGE_PRICE_NOTE, COMMERCIAL_PRICE_NOTE } from "@/lib/content/packages";
+import { FAQ_ITEMS } from "@/lib/content/faq";
+
+const HIGHLIGHTED_PACKAGE_ID = "5kw-on-grid";
 
 export const metadata: Metadata = {
   title: "บริการรับติดตั้งโซล่าเซลล์ | แพ็กเกจและราคา",
@@ -27,11 +31,13 @@ export default function ServicesPage() {
       <section className="py-20">
         <Container>
           <SectionHeading eyebrow="แพ็กเกจติดตั้ง" title="เลือกขนาดระบบที่เหมาะกับคุณ" />
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {SERVICE_PACKAGES.map((pkg, index) => (
-              <PackageCard key={pkg.id} pkg={pkg} highlighted={index === 1} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICE_PACKAGES.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} highlighted={pkg.id === HIGHLIGHTED_PACKAGE_ID} />
             ))}
           </div>
+          <p className="mt-6 text-xs text-slate-500">{PACKAGE_PRICE_NOTE}</p>
+          <p className="mt-2 text-sm font-medium text-navy-900">{COMMERCIAL_PRICE_NOTE}</p>
         </Container>
       </section>
 
@@ -40,6 +46,13 @@ export default function ServicesPage() {
       <section className="py-20">
         <Container className="max-w-3xl">
           <ROICalculator />
+        </Container>
+      </section>
+
+      <section id="faq" className="scroll-mt-20 bg-slate-50 py-20">
+        <Container className="max-w-3xl">
+          <SectionHeading eyebrow="คำถามที่พบบ่อย" title="ข้อสงสัยก่อนติดตั้ง" align="center" />
+          <FaqList items={FAQ_ITEMS} />
         </Container>
       </section>
     </>

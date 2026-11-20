@@ -7,7 +7,11 @@ import type { ProductCategory } from "@/types/business";
 
 type FilterValue = ProductCategory | "all";
 
-export default function CategoryFilter() {
+interface CategoryFilterProps {
+  categoryImages: Record<ProductCategory, string | null>;
+}
+
+export default function CategoryFilter({ categoryImages }: CategoryFilterProps) {
   const [activeCategory, setActiveCategory] = useState<FilterValue>("all");
 
   const categories = Object.keys(PRODUCT_CATEGORY_LABELS) as ProductCategory[];
@@ -33,7 +37,7 @@ export default function CategoryFilter() {
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} imageSrc={categoryImages[product.category]} />
         ))}
       </div>
     </div>

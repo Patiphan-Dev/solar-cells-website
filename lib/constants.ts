@@ -1,17 +1,32 @@
+import type { BusinessHours } from "@/types/business";
+
+/** Single source of truth for every contact detail shown on the site. */
 export const BUSINESS = {
   name: "บริษัท กรีนเรย์ โซล่าร์ เอ็นจิเนียริ่ง จำกัด",
   shortName: "กรีนเรย์ โซล่าร์",
   tagline: "รับติดตั้งโซล่าเซลล์ครบวงจร และจำหน่ายอุปกรณ์โซล่าเซลล์คุณภาพ",
-  phone: "081-234-5678",
-  phoneHref: "tel:0812345678",
+  foundedYear: 2561,
+  phone: "086-472-3918",
+  phoneHref: "tel:0864723918",
   lineId: "@greenraysolar",
   lineHref: "https://line.me/R/ti/p/@greenraysolar",
   email: "patiphan.dev@gmail.com",
-  address: "123/45 ถนนบางนา-ตราด แขวงบางนา เขตบางนา กรุงเทพมหานคร 10260",
-  mapsQuery: "greenray+solar+bangna+bangkok",
-  facebookHref: "https://facebook.com/greenraysolar",
-  serviceAreas: ["กรุงเทพมหานคร", "สมุทรปราการ", "นนทบุรี", "ปทุมธานี"],
+  address: "88/27 ซอยบางนา-ตราด 34 แขวงบางนาใต้ เขตบางนา กรุงเทพมหานคร 10260",
+  serviceAreas: ["กรุงเทพมหานคร", "สมุทรปราการ", "นนทบุรี", "ปทุมธานี", "ฉะเชิงเทรา", "ชลบุรี"],
+  serviceAreaNote: "งานโรงงานตั้งแต่ 30 kW รับทั่วภาคกลางและภาคตะวันออก",
 } as const;
+
+export const COMPANY_STATS = [
+  { value: "420+", label: "ระบบที่ติดตั้งแล้ว" },
+  { value: "6.8 MW", label: "กำลังผลิตรวม" },
+  { value: "5 ปี", label: "รับประกันงานติดตั้ง" },
+];
+
+export const BUSINESS_HOURS: BusinessHours[] = [
+  { label: "สำนักงานและโชว์รูม", value: "จันทร์–เสาร์ 08:30–17:30 น." },
+  { label: "โทร / LINE", value: "ทุกวัน 08:00–20:00 น." },
+  { label: "วันหยุด", value: "อาทิตย์และนักขัตฤกษ์ (นัดสำรวจหน้างานล่วงหน้าได้)" },
+];
 
 export const CREDIT = {
   label: "พัฒนาเว็บไซต์โดย",
@@ -19,13 +34,15 @@ export const CREDIT = {
   href: "https://github.com/Patiphan-Dev",
 } as const;
 
-export const BRAND_LOGOS_USED = [
-  "Jinko Solar",
-  "Longi",
-  "Trina Solar",
-  "Huawei",
-  "Deye",
-  "Sungrow",
+export const DEMO_NOTICE = "เว็บไซต์ตัวอย่างผลงาน — ข้อมูลธุรกิจเป็นข้อมูลสมมติ";
+
+/** Equipment standards we commit to — generic, not tied to any manufacturer. */
+export const EQUIPMENT_STANDARDS = [
+  "แผงจากผู้ผลิตกลุ่ม Tier-1",
+  "แผงผ่าน IEC 61215 / IEC 61730",
+  "อินเวอร์เตอร์ในบัญชีที่ผ่านการทดสอบของ กฟน./กฟภ.",
+  "แบตเตอรี่ LiFePO4 มาตรฐาน IEC 62619",
+  "ตู้ป้องกัน DC/AC ตามมาตรฐาน วสท.",
 ];
 
 export const NAV_LINKS = [

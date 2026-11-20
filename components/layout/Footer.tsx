@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Logo from "./Logo";
-import { BUSINESS, NAV_LINKS, CREDIT } from "@/lib/constants";
+import { BUSINESS, BUSINESS_HOURS, NAV_LINKS, CREDIT, DEMO_NOTICE } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -32,6 +32,7 @@ export default function Footer() {
               <li key={area}>{area}</li>
             ))}
           </ul>
+          <p className="mt-3 text-xs text-slate-500">{BUSINESS.serviceAreaNote}</p>
         </div>
 
         <div>
@@ -41,6 +42,7 @@ export default function Footer() {
             <li>{BUSINESS.lineId}</li>
             <li>{BUSINESS.email}</li>
             <li>{BUSINESS.address}</li>
+            <li>{BUSINESS_HOURS[0].value}</li>
           </ul>
         </div>
       </Container>
@@ -50,6 +52,7 @@ export default function Footer() {
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} {BUSINESS.name}
           </p>
+          <p className="text-xs text-slate-500">{DEMO_NOTICE}</p>
           <p className="text-xs text-slate-500">
             {CREDIT.label}{" "}
             <a href={CREDIT.href} target="_blank" rel="noopener noreferrer" className="font-medium text-slate-400 hover:text-amber-500">
